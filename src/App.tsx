@@ -1,23 +1,24 @@
-import { Button, Card, Hero } from '@allxsmith/bestax-bulma';
+import { Card } from '@allxsmith/bestax-bulma';
+import { useState, useEffect } from 'react';
 import 'bulma/css/bulma.min.css';
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIsLoading(prev => !prev);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <Hero color="primary">
-      <Hero.Body>
-        <Card>
-          <Card.Header>
-            <Card.Header.Title>Welcome to bestax-bulma!</Card.Header.Title>
-          </Card.Header>
-          <Card.Content>
-            <p>Modern React components for Bulma CSS v1</p>
-            <Button color="success">Get Started</Button>
-          </Card.Content>
-        </Card>
-      </Hero.Body>
-    </Hero>
+    <Card skeleton={isLoading}>
+      <Card.Content>
+        <p>Your content here!</p>
+      </Card.Content>
+    </Card>
   );
 }
-
 
 export default App
